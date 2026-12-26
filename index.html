@@ -2,376 +2,182 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>安全第一むじなグループ｜荒野行動アカウント専門店</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水と生きる - 水流＆波紋アニメーション</title>
 <style>
-  body {
+  * {
     margin: 0;
-    font-family: "Noto Sans JP", sans-serif;
-    background: #0d0d0d;
-    color: #fff;
+    padding: 0;
+    box-sizing: border-box;
   }
 
-  header {
-    position: fixed;
+  body {
+    /* 清涼感のある水色のグラデーション背景 */
+    background: linear-gradient(135deg, #e0f7fa 0%, #80deea 50%, #4dd0e1 100%);
+    height: 100vh;
+    overflow: hidden;
+    font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    position: relative;
+    color: #006064;
+  }
+
+  /* 波紋を描画する背景キャンバス */
+  #ripple-canvas {
+    position: absolute;
     top: 0;
     left: 0;
-    right: 0;
-    height: 70px;
-    background: rgba(0,0,0,0.85);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 30px;
-    border-bottom: 1px solid #333;
-    z-index: 100;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
   }
 
-  .logo {
-    font-size: 18px;
-    font-weight: 700;
-    color: #f5d479;
-    letter-spacing: 0.1em;
-  }
-
-  nav a {
-    margin-left: 20px;
-    color: #ccc;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  nav a:hover {
-    color: #f5d479;
-  }
-
+  /* 中央のメインコンテンツ */
   .hero {
-    margin-top: 70px;
-    min-height: 75vh;
-    background: url("画像") center/cover no-repeat;
     position: relative;
+    z-index: 2;
+    height: 100%;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
     text-align: center;
   }
 
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.55);
+  /* 水面に浮かぶようにゆらゆら動くテキスト */
+  .catchcopy {
+    font-size: 3rem;
+    letter-spacing: 0.3em;
+    color: #ffffff;
+    text-shadow: 0 4px 15px rgba(0, 131, 143, 0.3);
+    animation: floatWater 4s ease-in-out infinite;
   }
 
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-title {
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
-  }
-
-  .hero-sub {
-    font-size: 16px;
+  .subcopy {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: #ffffff;
+    font-family: sans-serif;
+    font-weight: bold;
     opacity: 0.9;
-    margin-bottom: 25px;
   }
 
-  .hero-btn {
-    display: inline-block;
-    padding: 12px 30px;
-    margin: 6px;
-    border-radius: 999px;
-    background: #f5d479;
-    color: #000;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  @keyframes floatWater {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
   }
 
-  .hero-btn.line {
-    background: #00c300;
-    color: #fff;
-  }
-
-  .safety-section {
-    padding: 60px 20px;
-    text-align: center;
-    background: #111;
-    border-bottom: 1px solid #333;
-  }
-
-  .safety-section h2 {
-    color: #f5d479;
-    font-size: 24px;
-    letter-spacing: 0.1em;
-    margin-bottom: 20px;
-  }
-
-  .safety-section p {
-    max-width: 720px;
-    margin: 0 auto 30px;
-    font-size: 15px;
-    color: #ccc;
-    line-height: 1.8;
-  }
-
-  .safety-image-box img {
-    width: 100%;
-    max-width: 700px;
-    border-radius: 12px;
-    border: 1px solid #333;
-  }
-
-  .payment-section {
-    padding: 40px 20px;
-    text-align: center;
-    background: #0f0f0f;
-    border-top: 1px solid #333;
-    border-bottom: 1px solid #333;
-  }
-
-  .payment-section h3 {
-    color: #f5d479;
-    font-size: 22px;
-    margin-bottom: 16px;
-  }
-
-  .payment-section p {
-    color: #ccc;
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .section-title {
-    text-align: center;
-    font-size: 22px;
-    margin: 40px 0 20px;
-    color: #f5d479;
-    letter-spacing: 0.1em;
-  }
-
-  .scroll-products {
-    display: flex;
-    overflow-x: auto;
-    gap: 20px;
-    padding: 0 20px 40px;
-    scroll-snap-type: x mandatory;
-  }
-
-  .scroll-products::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  .scroll-products::-webkit-scrollbar-thumb {
-    background: #444;
-    border-radius: 4px;
-  }
-
-  .product-card {
-    flex: 0 0 260px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    overflow: hidden;
-    scroll-snap-align: start;
-  }
-
-  .product-card video,
-  .product-card img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-  }
-
-  .product-body {
-    padding: 16px;
-  }
-
-  .product-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .product-info {
-    font-size: 13px;
-    color: #ccc;
-    margin-bottom: 10px;
-  }
-
-  .price {
-    font-size: 18px;
-    font-weight: 700;
-    color: #f5d479;
-    margin-bottom: 12px;
-  }
-
-  .buy-btn {
-    display: inline-block;
-    padding: 10px 20px;
-    background: #f5d479;
-    color: #000;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .stock-btn {
-    display: block;
-    width: 260px;
-    margin: 0 auto 60px;
-    padding: 14px 0;
-    background: #f5d479;
-    color: #000;
-    text-align: center;
-    border-radius: 999px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  }
-
-  .cta {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 40px 24px;
-    text-align: center;
-    background: url("画像") center/cover no-repeat;
-    border-radius: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta::before {
-    content: "";
+  /* 背景を横切る水流テキスト（マーキー風） */
+  .water-stream {
     position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.55);
+    bottom: 10%;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 2;
+    opacity: 0.25;
+    pointer-events: none;
   }
 
-  .cta-inner {
-    position: relative;
-    z-index: 1;
+  .stream-text {
+    display: inline-block;
+    font-size: 5rem;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.1em;
+    animation: flowLeft 20s linear infinite;
   }
 
-  footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 12px;
-    color: #777;
-    border-top: 1px solid #333;
-    margin-top: 40px;
+  @keyframes flowLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">安全第一むじなグループ</div>
-  <nav>
-    <a href="#products">おすすめ商品</a>
-    <a href="https://muzinagroup.my.canva.site/stock">在庫一覧</a>
-    <a href="#contact">公式LINE</a>
-  </nav>
-</header>
+  <!-- 波紋用Canvas -->
+  <canvas id="ripple-canvas"></canvas>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-title">安全第一むじなグループ</div>
-    <div class="hero-sub">荒野行動アカウント販売・買取専門店</div>
-
-    <a href="#products" class="hero-btn">おすすめ商品を見る</a>
-    <a href="https://muzinagroup.my.canva.site/stock" class="hero-btn">在庫一覧を見る</a>
-    <a href="https://line.me/R/ti/p/@287vdftv" class="hero-btn line">公式LINE</a>
+  <!-- メインキャッチコピー -->
+  <div class="hero">
+    <h1 class="catchcopy">水と生きる</h1>
+    <p class="subcopy">LIVING WITH WATER</p>
   </div>
-</section>
 
-<section class="safety-section">
-  <h2>安全第一の取引をお約束します</h2>
-  <p>
-    むじなグループでは、荒野行動アカウントの販売・買取において<br>
-    <strong style="color:#f5d479;">詐欺ゼロ・トラブルゼロ</strong> を継続しています。<br><br>
-
-    さらに、予算 <strong style="color:#f5d479;">2000k（200万円）</strong> を安全対策に投じています。<br>
-    アカウント検証体制・保証対応・セキュリティ強化に継続投資し、<br>
-    お客様が安心して取引できる環境を維持しています。
-  </p>
-
-  <div class="safety-image-box">
-    <img src="muzina.jpg" alt="安全イメージ">
-  </div>
-</section>
-
-<section class="payment-section">
-  <h3>決済方法について</h3>
-  <p>
-    当店では <strong style="color:#f5d479;">ペイペイ決済</strong> に対応しています。<br>
-    また、<strong style="color:#f5d479;">分割支払い（要相談）</strong> も可能です。<br>
-    ご希望の方は公式LINEよりお気軽にお問い合わせください。
-  </p>
-</section>
-
-<h2 class="section-title" id="products">おすすめ商品</h2>
-
-<div class="scroll-products">
-
-  <!-- ★ 商品1：動画 -->
-  <div class="product-card">
-    <video src="807552017.182418.mp4" autoplay muted loop playsinline></video>
-    <div class="product-body">
-      <div class="product-title">殿堂車2 / 殿堂武器3</div>
-      <div class="product-info">精鋭：10 / 引継ぎ可 / 即購入OK</div>
-      <div class="price">¥50,000</div>
-      <a href="https://line.me/R/ti/p/@287vdftv" class="buy-btn">購入する</a>
+  <!-- 流れる背景テキスト -->
+  <div class="water-stream">
+    <div class="stream-text">
+      水と生きる LIVING WITH WATER &nbsp;&nbsp;&nbsp; 水と生きる LIVING WITH WATER &nbsp;&nbsp;&nbsp;
     </div>
   </div>
 
-  <!-- ★ 商品2：動画 -->
-  <div class="product-card">
-    <video src="807553667.577964.mp4" autoplay muted loop playsinline></video>
-    <div class="product-body">
-      <div class="product-title">殿堂車1 / 殿堂武器1</div>
-      <div class="product-info">精鋭：9 / 引継ぎ可 / 即購入OK</div>
-      <div class="price">¥23,000</div>
-      <a href="https://line.me/R/ti/p/@287vdftv" class="buy-btn">購入する</a>
-    </div>
-  </div>
+<script>
+  const canvas = document.getElementById('ripple-canvas');
+  const ctx = canvas.getContext('2d');
 
-  <!-- ★ 商品3：動画＋画像 -->
-  <div class="product-card">
-    <video src="7676767.mp4" autoplay muted loop playsinline></video>
-    <img src="S__7282745.jpg" alt="商品画像">
-    <div class="product-body">
-      <div class="product-title">殿堂車0（大領主1） / 殿堂武器3（SP4）</div>
-      <div class="product-info">精鋭：16 / 引継ぎ可 / 即購入OK</div>
-      <div class="price">¥80,000</div>
-      <a href="https://line.me/R/ti/p/@287vdftv" class="buy-btn">購入する</a>
-    </div>
-  </div>
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
 
-</div>
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
 
-<a href="https://muzinagroup.my.canva.site/stock" class="stock-btn">在庫一覧を見る</a>
+  // 波紋を管理する配列
+  const ripples = [];
 
-<div class="cta" id="contact">
-  <div class="cta-inner">
-    <h3>お問い合わせ</h3>
-    <p>販売・買取の相談はこちらから</p>
-    <a href="https://line.me/R/ti/p/@287vdftv" class="hero-btn line">公式LINEで問い合わせる</a>
-  </div>
-</div>
+  // マウス移動やクリックで波紋を追加
+  let lastTime = 0;
+  window.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastTime > 60) { // 波紋が多すぎないよう間隔を調整
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 2,
+        alpha: 0.6
+      });
+      lastTime = now;
+    }
+  });
 
-<footer>
-  &copy; 安全第一むじなグループ
-</footer>
+  window.addEventListener('click', (e) => {
+    ripples.push({
+      x: e.clientX,
+      y: e.clientY,
+      radius: 5,
+      alpha: 0.9
+    });
+  });
+
+  // アニメーションループ
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.radius += 1.8; // 波紋が広がる速さ
+      r.alpha -= 0.012; // 徐々に消える速さ
+
+      if (r.alpha <= 0) {
+        ripples.splice(i, 1);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
 
 </body>
 </html>
